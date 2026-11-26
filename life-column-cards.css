@@ -1,0 +1,10 @@
+.tunique-life-section .tunique-category-cards{display:block;width:100%;margin-top:32px}
+.tunique-category-cards .column-grid{align-items:start}
+.tunique-category-cards .column-card{min-width:0}
+.tunique-category-cards .column-card h3{overflow-wrap:anywhere}
+.tunique-life-section .column-card p{margin-bottom:0}
+.tunique-category-cards .tunique-pagination ul{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:24px 0 0}
+.tunique-category-cards .tunique-pagination a,.tunique-category-cards .tunique-pagination .current{display:inline-block;padding:8px 12px;border:1px solid var(--line,#d9d8d2)}
+.tunique-category-cards .tunique-pagination .current{background:var(--ink,#1a1b18);color:var(--paper,#f6f5ef)}
+.tunique-category-cards{scroll-margin-top:120px}
+@media(max-width:760px){.tunique-life-section .tunique-category-cards{margin-top:24px}}
