@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TUNIQUE ライフコラムの記事カード
  * Description: COLUMNページのLIFE欄に記事を直接表示し、バイク記事とはカテゴリーで分けます。
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: TUNIQUE
@@ -28,7 +28,8 @@ function render_cards($group, $page = 1) {
     if ($group !== 'life' && $life) {
         $tax[] = array('taxonomy' => 'category', 'field' => 'term_id', 'terms' => array($life->term_id), 'include_children' => true, 'operator' => 'NOT IN');
     }
-    $query = new \WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 12,
+    $excluded = $group === 'life' ? array() : array_keys(guide_posts());
+    $query = new \WP_Query(array('post__not_in' => $excluded,'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 6,
         'paged' => max(1, (int)$page), 'orderby' => array('date' => 'DESC', 'ID' => 'DESC'), 'ignore_sticky_posts' => true, 'tax_query' => $tax));
     $marker = $group === 'life' ? 'tunique-life-columns' : 'tunique-bike-columns';
     ob_start();
@@ -70,7 +71,7 @@ function render_cards($group, $page = 1) {
                 'prev_text' => '← 前へ', 'next_text' => '次へ →', 'type' => 'list'));
             echo '<nav class="tunique-pagination" aria-label="' . esc_attr($group === 'life' ? 'ライフコラムのページ' : 'バイクコラムのページ') . '">' . wp_kses_post($links ?: '') . '</nav>';
         }
-    } else { echo '<p class="column-empty">記事は準備中です。</p>'; }
+    } else { echo '<p class="column-empty">' . ($group === 'bike' ? '新しいコラムは、これからこちらに掲載していきます。まずは上の「TUNIQUEのバイクフィッティングを知る」をご覧ください。' : '記事は準備中です。') . '</p>'; }
     echo '</div>';
     return ob_get_clean();
 }
@@ -79,7 +80,7 @@ add_shortcode('tunique_life_columns', function () {
 });
 add_filter('pre_do_shortcode_tag', function ($return, $tag, $attrs) {
     if ($return !== false || $tag !== 'tunique_columns' || !on_columns_page()) { return $return; }
-    return render_cards('bike', page_number('column_page'));
+    return render_guide() . '<h2 class="tunique-new-columns-title">バイクフィッティングコラム</h2><p>ポジションやペダリングなど、これからの走りに役立つ情報をお届けします。</p>' . render_cards('bike', page_number('column_page'));
 }, 10, 3);
 
 function insert_life_list($content) {
@@ -104,7 +105,9 @@ function insert_life_list($content) {
 }
 add_filter('the_content', __NAMESPACE__ . '\\insert_life_list', 8);
 add_action('wp_enqueue_scripts', function () {
-    if (is_page('columns')) {
-        wp_enqueue_style('tunique-life-column-cards', plugins_url('life-column-cards.css', __FILE__), array(), '1.0.0');
+    if (is_page('columns') || is_singular('post')) {
+        wp_enqueue_style('tunique-life-column-cards', plugins_url('life-column-cards.css', __FILE__), array(), '1.1.0');
     }
 });
+
+require_once __DIR__ . '/reading-guide.php';
