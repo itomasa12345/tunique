@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TUNIQUE フィッティングの写真
  * Description: バイクフィッティングページの3つの説明に、承認済みの写真を追加します。
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: TUNIQUE
@@ -50,7 +50,7 @@ function add_photos($content) {
 add_filter('the_content', __NAMESPACE__ . '\\add_photos', 25);
 add_action('wp_enqueue_scripts', function () {
     if (is_page('bike-fitting') && photos_available()) {
-        wp_enqueue_style('tunique-principle-photos', plugins_url('photo-layout.css', __FILE__), array(), '1.0.0');
+        wp_enqueue_style('tunique-principle-photos', plugins_url('photo-layout.css', __FILE__), array(), '1.0.1');
     }
 });
 add_action('admin_notices', function () {
