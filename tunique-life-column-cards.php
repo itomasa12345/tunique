@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TUNIQUE ライフコラムの記事カード
  * Description: COLUMNページのLIFE欄に記事を直接表示し、バイク記事とはカテゴリーで分けます。
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: TUNIQUE
@@ -106,7 +106,8 @@ function insert_life_list($content) {
 add_filter('the_content', __NAMESPACE__ . '\\insert_life_list', 8);
 add_action('wp_enqueue_scripts', function () {
     if (is_page('columns') || is_singular('post')) {
-        wp_enqueue_style('tunique-life-column-cards', plugins_url('life-column-cards.css', __FILE__), array(), '1.1.0');
+        if (is_page('columns')) { wp_enqueue_script('tunique-guide-contents', plugins_url('reading-guide.js', __FILE__), array(), '1.2.0', true); }
+        wp_enqueue_style('tunique-life-column-cards', plugins_url('life-column-cards.css', __FILE__), array(), '1.2.0');
     }
 });
 

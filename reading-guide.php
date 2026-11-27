@@ -29,14 +29,28 @@ function render_guide() {
     $first = reset($posts);
     ob_start(); ?>
     <div class="tunique-reading-guide" id="tunique-reading-guide">
-    <p class="eyebrow">TUNIQUE / BIKE FITTING GUIDE</p>
+    <p class="eyebrow">TUNIQUE / BIKE FITTING GUIDE · 全<?php echo (int)count($posts); ?>記事</p>
     <p class="tunique-guide-intro">伊藤雅和の経験と、TUNIQUEが大切にしている考え方を、順番に読めるようにまとめました。</p>
     <a class="button" href="<?php echo esc_url(get_permalink($first)); ?>">最初から読む <span aria-hidden="true">↗</span></a>
+    <details class="tunique-guide-contents" open><summary><span><?php echo (int)count($posts); ?>記事の目次を閉じる</span></summary>
     <ol class="tunique-guide-list">
     <?php foreach ($posts as $post) { ?>
-    <li><a href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo esc_html(get_the_title($post)); ?><span aria-hidden="true">↗</span></a></li>
+    <li><a href="<?php echo esc_url('#guide-article-' . $post->ID); ?>"><?php echo esc_html(get_the_title($post)); ?><span aria-hidden="true">↗</span></a></li>
     <?php } ?>
-    </ol></div>
+    </ol></details>
+    <div class="column-grid tunique-guide-cards">
+    <?php $number = 0; foreach ($posts as $post) { $id = $post->ID; $number++; ?>
+    <article class="column-card" id="guide-article-<?php echo (int)$id; ?>"><a href="<?php echo esc_url(get_permalink($id)); ?>">
+        <?php if (has_post_thumbnail($id)) { ?>
+        <div class="column-card-image<?php echo get_post_meta($id, '_tunique_full_frame', true) ? ' column-image-full-frame' : ''; ?>">
+        <?php echo get_the_post_thumbnail($id, 'large', array('loading'=>'lazy','decoding'=>'async','sizes'=>'(max-width: 760px) calc(100vw - 40px), 50vw')); ?>
+        </div><?php } ?>
+        <div class="column-card-meta"><span><?php echo esc_html(sprintf('READ %02d / %02d', $number, count($posts))); ?></span><time datetime="<?php echo esc_attr(get_the_date('c',$id)); ?>"><?php echo esc_html(get_the_date('Y-m-d',$id)); ?></time></div>
+        <h3><?php echo esc_html(get_the_title($id)); ?></h3><p><?php echo esc_html(get_the_excerpt($id)); ?></p>
+        <span class="text-link">記事を読む <span aria-hidden="true">↗</span></span>
+    </a></article>
+    <?php } ?>
+    </div></div>
     <?php return ob_get_clean();
 }
 // Adjust only the existing Bike section heading, without rewriting stored content.

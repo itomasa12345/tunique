@@ -21,3 +21,15 @@
 .tunique-series-nav a{overflow-wrap:anywhere}
 @media(max-width:760px){.tunique-guide-list,.tunique-series-links{grid-template-columns:1fr}.tunique-guide-list a{padding:18px 0}.tunique-new-columns-title{margin-top:44px}}
 .tunique-guide-list a:before{flex:0 0 24px;white-space:nowrap}
+
+.tunique-guide-contents{margin-top:24px}
+.tunique-guide-contents summary{cursor:pointer;list-style:none;border-top:1px solid var(--line,#d9d8d2);border-bottom:1px solid var(--line,#d9d8d2);padding:16px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.tunique-guide-contents summary::-webkit-details-marker{display:none}
+.tunique-guide-contents summary:after{content:"＋";font-size:20px}
+.tunique-guide-contents[open] summary:after{content:"−"}
+.tunique-guide-contents summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.tunique-guide-contents .tunique-guide-list{margin-top:0}
+.tunique-guide-cards{margin-top:28px;align-items:start}
+.tunique-guide-cards article{scroll-margin-top:100px;min-width:0}
+.tunique-guide-cards h3{overflow-wrap:anywhere}
+@media(min-width:761px){.tunique-guide-contents summary{display:none}.tunique-guide-contents .tunique-guide-list{margin-top:32px}.tunique-guide-cards{margin-top:48px}}
